@@ -1,7 +1,6 @@
 "use client"
 
 import { useTable, type ColumnDef, type RowData } from "@tanstack/react-table"
-import { Button } from "@/components/ui/button"
 
 import {
   Table,
