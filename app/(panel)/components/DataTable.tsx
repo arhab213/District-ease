@@ -41,7 +41,7 @@ export function DataTable<TData extends RowData>({
     initialState: {
       pagination: {
         pageIndex: 0,
-        pageSize: 50,
+        pageSize: 15,
       },
     },
   })
