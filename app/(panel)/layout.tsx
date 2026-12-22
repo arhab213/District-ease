@@ -1,4 +1,4 @@
-import Sidebar from "./_components/Sidebar";
+import Sidebar from "./components/Sidebar";
 import { QueryCacheProvider } from "../providers";
 
 

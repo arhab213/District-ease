@@ -1,6 +1,3 @@
-import { PostSchema } from "../../schema/PostSchema";
-import { validate } from "@/lib/core/utils/validate";
-import z from "zod"
 export async function getPosts() {
   const response = await fetch("/posts/api");
 
@@ -9,6 +6,5 @@ export async function getPosts() {
   }
 
   const result = await response.json();
-
   return result;
 }
