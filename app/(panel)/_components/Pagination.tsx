@@ -40,7 +40,7 @@ export default function Pagination({
           }
           className="border rounded-md px-2 py-1 text-sm"
         >
-          {[25, 50, 100].map((size) => (
+          {[15,25, 50, 100].map((size) => (
             <option key={size} value={size}>
               {size} per page
             </option>
