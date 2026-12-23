@@ -6,7 +6,7 @@ export const PostResponseSchema = PostSchema.transform((post) => ({
     manoeuvrier: "N/A",
     post: post.postNumber,
     amount: post.electricalCells.length,
-    status: "pending" as const,
+    status: "pending",
     district: post.district.name,
   }));
 

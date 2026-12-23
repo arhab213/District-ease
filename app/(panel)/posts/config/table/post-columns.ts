@@ -1,30 +1,21 @@
 "use client"
-import { createColumnHelper } from "@tanstack/react-table"
+import { createColumnHelper, FilterFnOption } from "@tanstack/react-table"
 import { type DataTableFeatures } from "@/lib/core/config/data-table-features";
+import { PostResponseType } from "../../schema/PostResponseSchema";
 
-
-export type Post = {
-  id: string;
-  manoeuvrier: string;
-  post: string;
-  amount: number;
-  status: "pending" | "processing" | "success" | "failed";
-  district: string;
-};
-
-
-const postColumns = createColumnHelper<DataTableFeatures, Post>()
+const postColumns = createColumnHelper<DataTableFeatures, PostResponseType>()
 
 
 const columnConfig = [
-  { accessor: "post", header: "Post" },
-  { accessor: "district", header: "District" },
-  { accessor: "manoeuvrier", header: "Manoeuvrier" },
-  { accessor: "status", header: "Status" },
-  { accessor: "amount", header: "Amount" },
+  { accessor: "post", header: "Post", filterFn: "includesString"},
+  { accessor: "district", header: "District",filterFn: "includesString" },
+  { accessor: "manoeuvrier", header: "Manoeuvrier",filterFn: "includesString" },
+  { accessor: "status", header: "Status",filterFn: "includesString" },
+  { accessor: "amount", header: "Amount",filterFn: "includesString" },
 ] as const satisfies {
-  accessor: keyof Post;
+  accessor: keyof PostResponseType;
   header: string;
+  filterFn?: FilterFnOption<DataTableFeatures, PostResponseType>;
 }[];
 
 export const columns = postColumns.columns(
