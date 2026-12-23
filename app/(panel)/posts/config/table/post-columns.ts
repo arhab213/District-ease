@@ -9,9 +9,8 @@ const postColumns = createColumnHelper<DataTableFeatures, PostResponseType>()
 const columnConfig = [
   { accessor: "post", header: "Post", filterFn: "includesString"},
   { accessor: "district", header: "District",filterFn: "includesString" },
-  { accessor: "manoeuvrier", header: "Manoeuvrier",filterFn: "includesString" },
-  { accessor: "status", header: "Status",filterFn: "includesString" },
-  { accessor: "amount", header: "Amount",filterFn: "includesString" },
+  { accessor: "connectionType", header: "Connection Type",filterFn: "includesString" },
+  { accessor: "address", header: "Address",filterFn: "includesString" },
 ] as const satisfies {
   accessor: keyof PostResponseType;
   header: string;

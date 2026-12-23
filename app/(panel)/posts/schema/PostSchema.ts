@@ -24,6 +24,7 @@ export const PostSchema = z.object({
     updatedAt: z.iso.datetime(),
     electricalCells: z.array(id),
     protectionCells: z.array(id),
+    address:z.string()
 })
 
 export type Post = z.infer<typeof PostSchema>

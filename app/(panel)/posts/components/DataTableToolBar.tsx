@@ -3,6 +3,7 @@ import type { DataTableFeatures } from "@/lib/core/config/data-table-features";
 import { mapPostToTable } from "../utils/helper/map-post-to-table-form-post";
 import DistrictFilter from "../utils/filters/DistrictFilter";
 import PostFilter from "../utils/filters/PostFilter";
+import ConnectionTypeFilter from "../utils/filters/ConnectionTypeFilter";
 
 
 type PostTableRow = ReturnType<typeof mapPostToTable>
@@ -23,7 +24,10 @@ export default function PostsToolbar({ table }: PostsToolbarProps) {
 
       <PostFilter table={table}/>
 
-     
+      {/* Connection Type Filter */}
+
+      <ConnectionTypeFilter table={table}/>
+
     </div>
   );
 }

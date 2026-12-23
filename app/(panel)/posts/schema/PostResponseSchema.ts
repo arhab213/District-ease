@@ -1,16 +1,15 @@
+import getConnectionType from "../utils/helper/get-connection-type";
 import { PostSchema } from "./PostSchema";
 import z from "zod"
 
 export const PostResponseSchema = PostSchema.transform((post) => ({
     id: post.id,
-    manoeuvrier: "N/A",
     post: post.postNumber,
-    amount: post.electricalCells.length,
-    status: "pending",
+    connectionType: getConnectionType(post.electricalCells.length),
+    address:post.address,
     district: post.district.name,
   }));
 
 export type PostResponseType = z.infer<typeof PostResponseSchema>;
 
-//manoeuvrier and status will be dynamic after Auth implementation
-//the address should be collected each post should have it's own location
+

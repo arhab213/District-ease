@@ -9,6 +9,6 @@ export async function getPosts() {
   }
 
   const result = await response.json();
-
+console.log(result)
   return result;
 }
