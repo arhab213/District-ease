@@ -1,15 +1,15 @@
 import { Post } from "../../schema/PostSchema";
 import { type PostResponseType } from "../../schema/PostResponseSchema";
+import countCellsToGetConnectionType from "./get-connection-type";
 
 export function mapPostToTable(post:Post ): PostResponseType {
-    const {id, postNumber, electricalCells, district} = post
-    console.log(post.postNumber)
+    const {id, postNumber, electricalCells, district,address} = post
+
     return {
       id,
-      manoeuvrier: "N/A",
       post: postNumber,
-      amount: electricalCells.length,
-      status: "pending",
+      connectionType : countCellsToGetConnectionType(electricalCells.length),
+      address,
       district: district.name,
     };
   }

@@ -1,5 +1,5 @@
-import Map from "../_components/Map";
-import { DataTable } from "../_components/DataTable";
+import Map from "../components/Map";
+import { DataTable } from "../components/DataTable";
 import {columns} from "./config/table/interventions-columns"
  
 export default function Page() {
